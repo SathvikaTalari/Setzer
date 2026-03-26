@@ -91,6 +91,7 @@ class PageBuildSystem(object):
             else:
                 self.view.option_use_latexmk.set_visible(False)
                 self.settings.set_value('preferences', 'use_latexmk', False)
+                self.view.option_use_latexmk.set_active(False)
             self.view.option_use_latexmk.set_active(self.settings.get_value('preferences', 'use_latexmk'))
             self.view.option_use_latexmk.connect('toggled', self.preferences.on_check_button_toggle, 'use_latexmk')
 

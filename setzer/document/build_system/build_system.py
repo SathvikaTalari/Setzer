@@ -270,6 +270,16 @@ class BuildSystem(Observable):
         if mode in ['build', 'build_and_forward_sync']:
             interpreter = self.settings.get_value('preferences', 'latex_interpreter')
             use_latexmk = self.settings.get_value('preferences', 'use_latexmk')
+            
+            # Verify latexmk is actually available before using it
+            import subprocess
+            if use_latexmk:
+                try:
+                    subprocess.Popen(['latexmk', '--version'], stdout=subprocess.PIPE, stderr=subprocess.PIPE).wait()
+                except FileNotFoundError:
+                    use_latexmk = False
+                    self.settings.set_value('preferences', 'use_latexmk', False)
+            
             build_option_system_commands = self.settings.get_value('preferences', 'build_option_system_commands')
             additional_arguments = ''
 
